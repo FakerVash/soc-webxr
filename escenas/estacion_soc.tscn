@@ -2,11 +2,18 @@
 
 [ext_resource type="Texture2D" path="res://texturas/soc_monitor_izq.png" id="1_mon_izq"]
 [ext_resource type="Texture2D" path="res://texturas/soc_monitor_der.png" id="2_mon_der"]
+[ext_resource type="Texture2D" path="res://texturas/soc_madera.png" id="3_madera"]
 
 [sub_resource type="StandardMaterial3D" id="MatEscritorio"]
 resource_name = "MatEscritorio"
-albedo_color = Color(0.22, 0.24, 0.28, 1)
+albedo_color = Color(0.18, 0.2, 0.24, 1)
 roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="MatTableroMadera"]
+resource_name = "MatTableroMadera"
+albedo_texture = ExtResource("3_madera")
+uv1_scale = Vector3(2, 1, 1)
+roughness = 0.65
 
 [sub_resource type="StandardMaterial3D" id="MatSilla"]
 resource_name = "MatSilla"
@@ -91,7 +98,7 @@ size = Vector3(0.52, 0.95, 0.52)
 [node name="Tablero" type="MeshInstance3D" parent="Escritorio"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0)
 mesh = SubResource("MeshTablero")
-surface_material_override/0 = SubResource("MatEscritorio")
+surface_material_override/0 = SubResource("MatTableroMadera")
 
 [node name="LateralIzq" type="MeshInstance3D" parent="Escritorio"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76, 0.36, 0)
