@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatEscritorio"]
+resource_name = "MatEscritorio"
+albedo_color = Color(0.22, 0.24, 0.28, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="MatSilla"]
+resource_name = "MatSilla"
+albedo_color = Color(0.06, 0.06, 0.08, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatMarcoMonitor"]
+resource_name = "MatMarcoMonitor"
+albedo_color = Color(0.03, 0.03, 0.04, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatPantallaAzul"]
+resource_name = "MatPantallaAzul"
+shading_mode = 0
+albedo_color = Color(0.05, 0.35, 0.8, 1)
+emission_enabled = true
+emission = Color(0.05, 0.35, 0.8, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="StandardMaterial3D" id="MatPantallaAlerta"]
+resource_name = "MatPantallaAlerta"
+shading_mode = 0
+albedo_color = Color(0.9, 0.15, 0.1, 1)
+emission_enabled = true
+emission = Color(0.9, 0.15, 0.1, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="StandardMaterial3D" id="MatPantallaOk"]
+resource_name = "MatPantallaOk"
+shading_mode = 0
+albedo_color = Color(0.1, 0.8, 0.3, 1)
+emission_enabled = true
+emission = Color(0.1, 0.8, 0.3, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="BoxMesh" id="MeshTablero"]
+size = Vector3(1.6, 0.05, 0.8)
+
+[sub_resource type="BoxMesh" id="MeshLateral"]
+size = Vector3(0.05, 0.72, 0.75)
+
+[sub_resource type="BoxMesh" id="MeshAsiento"]
+size = Vector3(0.45, 0.06, 0.45)
+
+[sub_resource type="BoxMesh" id="MeshRespaldo"]
+size = Vector3(0.45, 0.5, 0.05)
+
+[sub_resource type="CylinderMesh" id="MeshPoste"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.45
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="MeshBaseSilla"]
+size = Vector3(0.5, 0.04, 0.5)
+
+[sub_resource type="BoxMesh" id="MeshMarco"]
+size = Vector3(0.6, 0.35, 0.03)
+
+[sub_resource type="QuadMesh" id="MeshPantalla"]
+size = Vector2(0.56, 0.31)
+
+[sub_resource type="QuadMesh" id="MeshFranja"]
+size = Vector2(0.5, 0.05)
+
+[sub_resource type="BoxMesh" id="MeshSoporte"]
+size = Vector3(0.08, 0.14, 0.06)
+
+[node name="EstacionSOC" type="Node3D"]
+
+[node name="Escritorio" type="Node3D" parent="."]
+
+[node name="Tablero" type="MeshInstance3D" parent="Escritorio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0)
+mesh = SubResource("MeshTablero")
+surface_material_override/0 = SubResource("MatEscritorio")
+
+[node name="LateralIzq" type="MeshInstance3D" parent="Escritorio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76, 0.36, 0)
+mesh = SubResource("MeshLateral")
+surface_material_override/0 = SubResource("MatEscritorio")
+
+[node name="LateralDer" type="MeshInstance3D" parent="Escritorio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76, 0.36, 0)
+mesh = SubResource("MeshLateral")
+surface_material_override/0 = SubResource("MatEscritorio")
+
+[node name="Silla" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.85)
+
+[node name="BaseSilla" type="MeshInstance3D" parent="Silla"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("MeshBaseSilla")
+surface_material_override/0 = SubResource("MatSilla")
+
+[node name="Poste" type="MeshInstance3D" parent="Silla"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("MeshPoste")
+surface_material_override/0 = SubResource("MatSilla")
+
+[node name="Asiento" type="MeshInstance3D" parent="Silla"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+mesh = SubResource("MeshAsiento")
+surface_material_override/0 = SubResource("MatSilla")
+
+[node name="Respaldo" type="MeshInstance3D" parent="Silla"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0.2)
+mesh = SubResource("MeshRespaldo")
+surface_material_override/0 = SubResource("MatSilla")
+
+[node name="Monitores" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
+
+[node name="Soporte" type="MeshInstance3D" parent="Monitores"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+mesh = SubResource("MeshSoporte")
+surface_material_override/0 = SubResource("MatMarcoMonitor")
+
+[node name="MonitorIzq" type="MeshInstance3D" parent="Monitores"]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -0.31, 1.06, 0)
+mesh = SubResource("MeshMarco")
+surface_material_override/0 = SubResource("MatMarcoMonitor")
+
+[node name="PantallaIzq" type="MeshInstance3D" parent="Monitores/MonitorIzq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+mesh = SubResource("MeshPantalla")
+surface_material_override/0 = SubResource("MatPantallaAzul")
+
+[node name="FranjaAlerta" type="MeshInstance3D" parent="Monitores/MonitorIzq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.018)
+mesh = SubResource("MeshFranja")
+surface_material_override/0 = SubResource("MatPantallaAlerta")
+
+[node name="MonitorDer" type="MeshInstance3D" parent="Monitores"]
+transform = Transform3D(0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, 0.9848, 0.31, 1.06, 0)
+mesh = SubResource("MeshMarco")
+surface_material_override/0 = SubResource("MatMarcoMonitor")
+
+[node name="PantallaDer" type="MeshInstance3D" parent="Monitores/MonitorDer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+mesh = SubResource("MeshPantalla")
+surface_material_override/0 = SubResource("MatPantallaAlerta")
+
+[node name="FranjaOk" type="MeshInstance3D" parent="Monitores/MonitorDer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0.018)
+mesh = SubResource("MeshFranja")
+surface_material_override/0 = SubResource("MatPantallaOk")

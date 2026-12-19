@@ -1,0 +1,19 @@
+# Godot 4
+.godot/
+.import/
+*.translation
+export_credentials.cfg
+
+# Exportación
+build/
+
+# Temporales / SO / editores
+*.tmp
+*.temp
+*.bak
+*~
+*.swp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,193 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/webxr_soc.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://escenas/estacion_soc.tscn" id="2_estacion"]
+
+[sub_resource type="Environment" id="EntornoSOC"]
+background_mode = 1
+background_color = Color(0.02, 0.025, 0.04, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.45, 0.5, 0.6, 1)
+ambient_light_energy = 0.7
+
+[sub_resource type="StandardMaterial3D" id="MatPiso"]
+resource_name = "MatPiso"
+albedo_color = Color(0.08, 0.09, 0.11, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatPared"]
+resource_name = "MatPared"
+albedo_color = Color(0.1, 0.11, 0.15, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatMarcoVideoWall"]
+resource_name = "MatMarcoVideoWall"
+albedo_color = Color(0.02, 0.02, 0.03, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatVideoWall"]
+resource_name = "MatVideoWall"
+shading_mode = 0
+albedo_color = Color(0.85, 0.12, 0.1, 1)
+emission_enabled = true
+emission = Color(0.85, 0.12, 0.1, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="BoxMesh" id="MeshPiso"]
+size = Vector3(12, 0.2, 16)
+
+[sub_resource type="BoxMesh" id="MeshParedFondo"]
+size = Vector3(12, 4, 0.2)
+
+[sub_resource type="BoxMesh" id="MeshParedLateral"]
+size = Vector3(0.2, 4, 16)
+
+[sub_resource type="BoxMesh" id="MeshTecho"]
+size = Vector3(12, 0.2, 16)
+
+[sub_resource type="BoxMesh" id="MeshMarcoVW"]
+size = Vector3(6.2, 2.8, 0.1)
+
+[sub_resource type="QuadMesh" id="MeshPantallaVW"]
+size = Vector2(6, 2.6)
+
+[node name="SOCPrincipal" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("EntornoSOC")
+
+[node name="Luz" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.7071, 0.7071, 0, -0.7071, 0.7071, 0, 4, 0)
+light_color = Color(0.8, 0.88, 1, 1)
+light_energy = 0.8
+shadow_enabled = false
+
+[node name="Entorno" type="Node3D" parent="."]
+
+[node name="Piso" type="MeshInstance3D" parent="Entorno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("MeshPiso")
+surface_material_override/0 = SubResource("MatPiso")
+
+[node name="ParedFondo" type="MeshInstance3D" parent="Entorno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -8)
+mesh = SubResource("MeshParedFondo")
+surface_material_override/0 = SubResource("MatPared")
+
+[node name="ParedFrente" type="MeshInstance3D" parent="Entorno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
+mesh = SubResource("MeshParedFondo")
+surface_material_override/0 = SubResource("MatPared")
+
+[node name="ParedIzq" type="MeshInstance3D" parent="Entorno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2, 0)
+mesh = SubResource("MeshParedLateral")
+surface_material_override/0 = SubResource("MatPared")
+
+[node name="ParedDer" type="MeshInstance3D" parent="Entorno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2, 0)
+mesh = SubResource("MeshParedLateral")
+surface_material_override/0 = SubResource("MatPared")
+
+[node name="Techo" type="MeshInstance3D" parent="Entorno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, 0)
+mesh = SubResource("MeshTecho")
+surface_material_override/0 = SubResource("MatPared")
+
+[node name="VideoWall" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -7.85)
+
+[node name="Marco" type="MeshInstance3D" parent="VideoWall"]
+mesh = SubResource("MeshMarcoVW")
+surface_material_override/0 = SubResource("MatMarcoVideoWall")
+
+[node name="Pantalla" type="MeshInstance3D" parent="VideoWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.06)
+mesh = SubResource("MeshPantallaVW")
+surface_material_override/0 = SubResource("MatVideoWall")
+
+[node name="Estaciones" type="Node3D" parent="."]
+
+[node name="Estacion1" parent="Estaciones" instance=ExtResource("2_estacion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -2)
+
+[node name="Estacion2" parent="Estaciones" instance=ExtResource("2_estacion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -2)
+
+[node name="Estacion3" parent="Estaciones" instance=ExtResource("2_estacion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 1.5)
+
+[node name="Estacion4" parent="Estaciones" instance=ExtResource("2_estacion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 1.5)
+
+[node name="Estacion5" parent="Estaciones" instance=ExtResource("2_estacion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 5)
+
+[node name="Estacion6" parent="Estaciones" instance=ExtResource("2_estacion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 5)
+
+[node name="XROrigin3D" type="XROrigin3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+current = true
+near = 0.05
+far = 60.0
+
+[node name="FpsLabel3D" type="Label3D" parent="XROrigin3D/XRCamera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, -1.1)
+pixel_size = 0.0008
+no_depth_test = true
+render_priority = 10
+outline_render_priority = 9
+modulate = Color(1, 1, 0.2, 1)
+outline_modulate = Color(0, 0, 0, 1)
+text = "FPS: -- | -- ms"
+font_size = 40
+outline_size = 14
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="BtnEntrarRV" type="Button" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -80.0
+offset_right = 120.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Entrar en RV"
+
+[node name="LabelEstado" type="Label" parent="HUD"]
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 800.0
+offset_bottom = 70.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Iniciando..."
+autowrap_mode = 3
+
+[node name="FpsLabel2D" type="Label" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -300.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 45.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "FPS: -- | -- ms"
+horizontal_alignment = 2
