@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://escenas/maceta.tscn" id="8_maceta"]
 [ext_resource type="Texture2D" path="res://texturas/soc_madera.png" id="9_madera"]
 [ext_resource type="Texture2D" path="res://texturas/soc_listones_madera.png" id="10_listones"]
+[ext_resource type="Texture2D" path="res://texturas/soc_ventana.png" id="11_ventana"]
 
 [sub_resource type="Environment" id="EntornoSOC"]
 background_mode = 1
@@ -149,10 +150,23 @@ size = Vector3(0.04, 0.08, 14.0)
 
 
 [sub_resource type="QuadMesh" id="MeshPanelMaderaPared"]
-size = Vector2(12.0, 2.2)
+size = Vector2(12.0, 1.65)
 
 [sub_resource type="QuadMesh" id="MeshPanelMaderaFondo"]
 size = Vector2(2.6, 3.6)
+
+
+[sub_resource type="StandardMaterial3D" id="MatVentana"]
+resource_name = "MatVentana"
+shading_mode = 0
+albedo_texture = ExtResource("11_ventana")
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.95
+emission_texture = ExtResource("11_ventana")
+
+[sub_resource type="QuadMesh" id="MeshVentana"]
+size = Vector2(5.2, 1.65)
 
 [node name="SOCPrincipal" type="Node3D"]
 script = ExtResource("1_script")
@@ -412,12 +426,12 @@ mesh = SubResource("MeshPanelTecho")
 surface_material_override/0 = SubResource("MatPanelTecho")
 
 [node name="FranjaParedIzq" type="MeshInstance3D" parent="Entorno"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.88, 2.35, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.88, 1.68, 0)
 mesh = SubResource("MeshFranjaPared")
 surface_material_override/0 = SubResource("MatLedPasillo")
 
 [node name="FranjaParedDer" type="MeshInstance3D" parent="Entorno"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.88, 2.35, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.88, 1.68, 0)
 mesh = SubResource("MeshFranjaPared")
 surface_material_override/0 = SubResource("MatLedPasillo")
 
@@ -434,12 +448,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 7.1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 7.1)
 
 [node name="ListonesParedIzq" type="MeshInstance3D" parent="Entorno"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.89, 1.15, 0)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.89, 0.825, 0)
 mesh = SubResource("MeshPanelMaderaPared")
 surface_material_override/0 = SubResource("MatListonesMadera")
 
 [node name="ListonesParedDer" type="MeshInstance3D" parent="Entorno"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.89, 1.15, 0)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.89, 0.825, 0)
 mesh = SubResource("MeshPanelMaderaPared")
 surface_material_override/0 = SubResource("MatListonesMadera")
 
@@ -452,3 +466,23 @@ surface_material_override/0 = SubResource("MatListonesMadera")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 1.8, -7.88)
 mesh = SubResource("MeshPanelMaderaFondo")
 surface_material_override/0 = SubResource("MatListonesMadera")
+
+[node name="VentanaIzq1" type="MeshInstance3D" parent="Entorno"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.88, 2.65, -3.1)
+mesh = SubResource("MeshVentana")
+surface_material_override/0 = SubResource("MatVentana")
+
+[node name="VentanaIzq2" type="MeshInstance3D" parent="Entorno"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.88, 2.65, 3.1)
+mesh = SubResource("MeshVentana")
+surface_material_override/0 = SubResource("MatVentana")
+
+[node name="VentanaDer1" type="MeshInstance3D" parent="Entorno"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.88, 2.65, -3.1)
+mesh = SubResource("MeshVentana")
+surface_material_override/0 = SubResource("MatVentana")
+
+[node name="VentanaDer2" type="MeshInstance3D" parent="Entorno"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.88, 2.65, 3.1)
+mesh = SubResource("MeshVentana")
+surface_material_override/0 = SubResource("MatVentana")
