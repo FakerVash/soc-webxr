@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://texturas/soc_rack.png" id="1_tex"]
+
+[sub_resource type="StandardMaterial3D" id="MatRackCuerpo"]
+resource_name = "MatRackCuerpo"
+albedo_color = Color(0.07, 0.08, 0.1, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="MatRackFrente"]
+resource_name = "MatRackFrente"
+shading_mode = 0
+albedo_texture = ExtResource("1_tex")
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.75
+emission_texture = ExtResource("1_tex")
+
+[sub_resource type="BoxMesh" id="MeshRack"]
+size = Vector3(0.9, 2.2, 0.9)
+
+[sub_resource type="QuadMesh" id="MeshFrente"]
+size = Vector2(0.84, 2.1)
+
+[sub_resource type="BoxShape3D" id="ShapeRack"]
+size = Vector3(0.95, 2.2, 0.95)
+
+[node name="RackServidor" type="StaticBody3D"]
+
+[node name="Cuerpo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("MeshRack")
+surface_material_override/0 = SubResource("MatRackCuerpo")
+
+[node name="PanelFrontal" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.455)
+mesh = SubResource("MeshFrente")
+surface_material_override/0 = SubResource("MatRackFrente")
+
+[node name="Colision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("ShapeRack")

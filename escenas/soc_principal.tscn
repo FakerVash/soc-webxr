@@ -3,6 +3,10 @@
 [ext_resource type="Script" path="res://scripts/webxr_soc.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://escenas/estacion_soc.tscn" id="2_estacion"]
 [ext_resource type="PackedScene" path="res://escenas/personaje.tscn" id="3_personaje"]
+[ext_resource type="PackedScene" path="res://escenas/rack_servidor.tscn" id="4_rack"]
+[ext_resource type="Texture2D" path="res://texturas/soc_piso.png" id="5_tex_piso"]
+[ext_resource type="Texture2D" path="res://texturas/soc_videowall.png" id="6_tex_vw"]
+[ext_resource type="Texture2D" path="res://texturas/soc_puerta.png" id="7_tex_puerta"]
 
 [sub_resource type="Environment" id="EntornoSOC"]
 background_mode = 1
@@ -13,8 +17,9 @@ ambient_light_energy = 0.7
 
 [sub_resource type="StandardMaterial3D" id="MatPiso"]
 resource_name = "MatPiso"
-albedo_color = Color(0.08, 0.09, 0.11, 1)
-roughness = 0.9
+albedo_texture = ExtResource("5_tex_piso")
+uv1_scale = Vector3(12, 16, 1)
+roughness = 0.85
 
 [sub_resource type="StandardMaterial3D" id="MatPared"]
 resource_name = "MatPared"
@@ -28,10 +33,12 @@ albedo_color = Color(0.02, 0.02, 0.03, 1)
 [sub_resource type="StandardMaterial3D" id="MatVideoWall"]
 resource_name = "MatVideoWall"
 shading_mode = 0
-albedo_color = Color(0.85, 0.12, 0.1, 1)
+albedo_color = Color(0.95, 0.22, 0.18, 1)
+albedo_texture = ExtResource("6_tex_vw")
 emission_enabled = true
-emission = Color(0.85, 0.12, 0.1, 1)
-emission_energy_multiplier = 1.5
+emission = Color(0.95, 0.22, 0.18, 1)
+emission_energy_multiplier = 1.25
+emission_texture = ExtResource("6_tex_vw")
 
 [sub_resource type="BoxMesh" id="MeshPiso"]
 size = Vector3(12, 0.2, 16)
@@ -63,6 +70,51 @@ size = Vector3(0.2, 4, 16)
 
 [sub_resource type="BoxShape3D" id="ShapeVideoWall"]
 size = Vector3(6.2, 2.8, 0.2)
+
+
+[sub_resource type="StandardMaterial3D" id="MatLedPasillo"]
+resource_name = "MatLedPasillo"
+shading_mode = 0
+albedo_color = Color(0.1, 0.65, 1, 1)
+emission_enabled = true
+emission = Color(0.1, 0.65, 1, 1)
+emission_energy_multiplier = 1.3
+
+[sub_resource type="StandardMaterial3D" id="MatConsola"]
+resource_name = "MatConsola"
+albedo_color = Color(0.14, 0.16, 0.2, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="MatPuerta"]
+resource_name = "MatPuerta"
+albedo_texture = ExtResource("7_tex_puerta")
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="MatLector"]
+resource_name = "MatLector"
+shading_mode = 0
+albedo_color = Color(0.1, 0.9, 0.35, 1)
+emission_enabled = true
+emission = Color(0.1, 0.9, 0.35, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="BoxMesh" id="MeshLedPasillo"]
+size = Vector3(0.06, 0.012, 12.5)
+
+[sub_resource type="BoxMesh" id="MeshConsolaBase"]
+size = Vector3(2.2, 0.95, 0.7)
+
+[sub_resource type="QuadMesh" id="MeshConsolaPantalla"]
+size = Vector2(1.9, 0.52)
+
+[sub_resource type="QuadMesh" id="MeshPuerta"]
+size = Vector2(2.2, 2.5)
+
+[sub_resource type="BoxMesh" id="MeshLector"]
+size = Vector3(0.14, 0.22, 0.05)
+
+[sub_resource type="BoxShape3D" id="ShapeConsola"]
+size = Vector3(2.25, 1.1, 0.75)
 
 [node name="SOCPrincipal" type="Node3D"]
 script = ExtResource("1_script")
@@ -238,3 +290,64 @@ shape = SubResource("ShapeParedLateral")
 [node name="ColVideoWall" type="CollisionShape3D" parent="Entorno/ColisionEntorno"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -7.85)
 shape = SubResource("ShapeVideoWall")
+
+[node name="LedPasilloIzq" type="MeshInstance3D" parent="Entorno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0.006, 0.2)
+mesh = SubResource("MeshLedPasillo")
+surface_material_override/0 = SubResource("MatLedPasillo")
+
+[node name="LedPasilloDer" type="MeshInstance3D" parent="Entorno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0.006, 0.2)
+mesh = SubResource("MeshLedPasillo")
+surface_material_override/0 = SubResource("MatLedPasillo")
+
+[node name="ConsolaSupervisor" type="Node3D" parent="Entorno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.6)
+
+[node name="Base" type="MeshInstance3D" parent="Entorno/ConsolaSupervisor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+mesh = SubResource("MeshConsolaBase")
+surface_material_override/0 = SubResource("MatConsola")
+
+[node name="PanelInclinado" type="MeshInstance3D" parent="Entorno/ConsolaSupervisor"]
+transform = Transform3D(1, 0, 0, 0, 0.766, 0.6428, 0, -0.6428, 0.766, 0, 1.0, 0.08)
+mesh = SubResource("MeshConsolaPantalla")
+surface_material_override/0 = SubResource("MatVideoWall")
+
+[node name="PuertaAcceso" type="Node3D" parent="Entorno"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 7.88)
+
+[node name="Hoja" type="MeshInstance3D" parent="Entorno/PuertaAcceso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("MeshPuerta")
+surface_material_override/0 = SubResource("MatPuerta")
+
+[node name="LectorAcceso" type="MeshInstance3D" parent="Entorno/PuertaAcceso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.32, 1.25, 0.02)
+mesh = SubResource("MeshLector")
+surface_material_override/0 = SubResource("MatLector")
+
+[node name="CartelAcceso" type="Label3D" parent="Entorno/PuertaAcceso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.72, 0.02)
+modulate = Color(1, 0.35, 0.25, 1)
+text = "SOC - ACCESO RESTRINGIDO"
+font_size = 44
+outline_size = 10
+
+[node name="Racks" type="Node3D" parent="."]
+
+[node name="Rack1" parent="Racks" instance=ExtResource("4_rack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, -6.8)
+
+[node name="Rack2" parent="Racks" instance=ExtResource("4_rack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0, -6.8)
+
+[node name="Rack3" parent="Racks" instance=ExtResource("4_rack")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.8, 0, 6.8)
+
+[node name="Rack4" parent="Racks" instance=ExtResource("4_rack")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4.8, 0, 6.8)
+
+[node name="ColConsola" type="CollisionShape3D" parent="Entorno/ColisionEntorno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -5.6)
+shape = SubResource("ShapeConsola")

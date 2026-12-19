@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://texturas/soc_monitor_izq.png" id="1_mon_izq"]
+[ext_resource type="Texture2D" path="res://texturas/soc_monitor_der.png" id="2_mon_der"]
+
 [sub_resource type="StandardMaterial3D" id="MatEscritorio"]
 resource_name = "MatEscritorio"
 albedo_color = Color(0.22, 0.24, 0.28, 1)
@@ -17,18 +20,20 @@ albedo_color = Color(0.03, 0.03, 0.04, 1)
 [sub_resource type="StandardMaterial3D" id="MatPantallaAzul"]
 resource_name = "MatPantallaAzul"
 shading_mode = 0
-albedo_color = Color(0.05, 0.35, 0.8, 1)
+albedo_texture = ExtResource("1_mon_izq")
 emission_enabled = true
-emission = Color(0.05, 0.35, 0.8, 1)
-emission_energy_multiplier = 1.4
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 1.1
+emission_texture = ExtResource("1_mon_izq")
 
 [sub_resource type="StandardMaterial3D" id="MatPantallaAlerta"]
 resource_name = "MatPantallaAlerta"
 shading_mode = 0
-albedo_color = Color(0.9, 0.15, 0.1, 1)
+albedo_texture = ExtResource("2_mon_der")
 emission_enabled = true
-emission = Color(0.9, 0.15, 0.1, 1)
-emission_energy_multiplier = 1.6
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 1.1
+emission_texture = ExtResource("2_mon_der")
 
 [sub_resource type="StandardMaterial3D" id="MatPantallaOk"]
 resource_name = "MatPantallaOk"
@@ -140,6 +145,7 @@ mesh = SubResource("MeshPantalla")
 surface_material_override/0 = SubResource("MatPantallaAzul")
 
 [node name="FranjaAlerta" type="MeshInstance3D" parent="Monitores/MonitorIzq"]
+visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.018)
 mesh = SubResource("MeshFranja")
 surface_material_override/0 = SubResource("MatPantallaAlerta")
@@ -155,6 +161,7 @@ mesh = SubResource("MeshPantalla")
 surface_material_override/0 = SubResource("MatPantallaAlerta")
 
 [node name="FranjaOk" type="MeshInstance3D" parent="Monitores/MonitorDer"]
+visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0.018)
 mesh = SubResource("MeshFranja")
 surface_material_override/0 = SubResource("MatPantallaOk")
