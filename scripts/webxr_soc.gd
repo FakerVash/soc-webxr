@@ -72,7 +72,10 @@ func _on_btn_entrar_rv_pressed() -> void:
 	label_estado.text = "Solicitando sesión WebXR..."
 	# Llamada dentro del gesto del usuario (clic/toque en el botón).
 	if not webxr_interface.initialize():
-		label_estado.text = "Error: no se pudo inicializar WebXR."
+		# session_failed ya mostró el motivo real en LabelEstado; no lo sobrescribimos.
+		sesion_activa = false
+		btn_entrar_rv.disabled = false
+		push_error("WebXR initialize() devolvió false: %s" % label_estado.text)
 
 
 func _on_session_started() -> void:
