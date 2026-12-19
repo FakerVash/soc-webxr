@@ -31,7 +31,7 @@ var _pitch_camara := -0.18
 @onready var label_estado: Label = $HUD/LabelEstado
 @onready var fps_label_2d: Label = $HUD/FpsLabel2D
 @onready var pantalla_videowall: MeshInstance3D = $VideoWall/Pantalla
-@onready var personaje: Node3D = $Personaje
+@onready var personaje: CharacterBody3D = $Personaje
 
 
 func _ready() -> void:
@@ -151,13 +151,20 @@ func _mover_personaje_3p(delta: float) -> void:
 	if caminando:
 		var basis_cam := Basis(Vector3.UP, _yaw_camara)
 		var dir_mundo := (basis_cam * Vector3(entrada.x, 0.0, entrada.y)).normalized()
-		var pos := personaje.position + dir_mundo * VELOCIDAD_MOVIMIENTO * delta
-		pos.x = clampf(pos.x, -LIMITE_X, LIMITE_X)
-		pos.z = clampf(pos.z, -LIMITE_Z, LIMITE_Z)
-		personaje.position = pos
+		personaje.velocity.x = dir_mundo.x * VELOCIDAD_MOVIMIENTO
+		personaje.velocity.z = dir_mundo.z * VELOCIDAD_MOVIMIENTO
 		# El modelo mira hacia +Z, por lo que atan2(x, z) lo alinea en la dirección de marcha.
 		var angulo_objetivo := atan2(dir_mundo.x, dir_mundo.z)
 		personaje.rotation.y = lerp_angle(personaje.rotation.y, angulo_objetivo, clampf(delta * 12.0, 0.0, 1.0))
+	else:
+		personaje.velocity.x = 0.0
+		personaje.velocity.z = 0.0
+
+	if not personaje.is_on_floor():
+		personaje.velocity.y -= 9.8 * delta
+	else:
+		personaje.velocity.y = 0.0
+	personaje.move_and_slide()
 
 	if personaje.has_method(&"actualizar_animacion"):
 		personaje.actualizar_animacion(caminando, delta)
@@ -168,10 +175,14 @@ func _mover_personaje_3p(delta: float) -> void:
 func _actualizar_camara_3ra_persona(delta: float) -> void:
 	var offset_rotado := Basis(Vector3.UP, _yaw_camara) * Vector3(0.0, 0.0, DISTANCIA_CAMARA_3P)
 	var pos_cam := personaje.position + offset_rotado
-	pos_cam.y = ALTURA_CAMARA_3P - sin(_pitch_camara) * 1.1
-	pos_cam.x = clampf(pos_cam.x, -5.6, 5.6)
-	pos_cam.z = clampf(pos_cam.z, -7.6, 7.6)
-	pos_cam.y = clampf(pos_cam.y, 0.6, 3.5)
+	pos_cam.y = clampf(ALTURA_CAMARA_3P - sin(_pitch_camara) * 1.1, 0.6, 3.5)
+	var espacio := get_world_3d().direct_space_state
+	if espacio != null:
+		var query := PhysicsRayQueryParameters3D.create(objetivo, pos_cam)
+		query.exclude = [personaje.get_rid()]
+		var hit := espacio.intersect_ray(query)
+		if not hit.is_empty():
+			pos_cam = (hit["position"] as Vector3) + (hit["normal"] as Vector3) * 0.2
 
 	xr_origin.position = xr_origin.position.lerp(Vector3(pos_cam.x, 0.0, pos_cam.z), clampf(delta * 14.0, 0.0, 1.0))
 	xr_origin.rotation = Vector3.ZERO

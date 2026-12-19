@@ -72,6 +72,13 @@ size = Vector2(0.5, 0.05)
 [sub_resource type="BoxMesh" id="MeshSoporte"]
 size = Vector3(0.08, 0.14, 0.06)
 
+
+[sub_resource type="BoxShape3D" id="ShapeEscritorio"]
+size = Vector3(1.65, 1.25, 0.85)
+
+[sub_resource type="BoxShape3D" id="ShapeSilla"]
+size = Vector3(0.52, 0.95, 0.52)
+
 [node name="EstacionSOC" type="Node3D"]
 
 [node name="Escritorio" type="Node3D" parent="."]
@@ -151,3 +158,13 @@ surface_material_override/0 = SubResource("MatPantallaAlerta")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0.018)
 mesh = SubResource("MeshFranja")
 surface_material_override/0 = SubResource("MatPantallaOk")
+
+[node name="ColisionEstacion" type="StaticBody3D" parent="."]
+
+[node name="ShapeEscritorio" type="CollisionShape3D" parent="ColisionEstacion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, -0.02)
+shape = SubResource("ShapeEscritorio")
+
+[node name="ShapeSilla" type="CollisionShape3D" parent="ColisionEstacion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0.85)
+shape = SubResource("ShapeSilla")

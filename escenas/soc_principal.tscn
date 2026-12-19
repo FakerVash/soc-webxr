@@ -51,6 +51,19 @@ size = Vector3(6.2, 2.8, 0.1)
 [sub_resource type="QuadMesh" id="MeshPantallaVW"]
 size = Vector2(6, 2.6)
 
+
+[sub_resource type="BoxShape3D" id="ShapePiso"]
+size = Vector3(12, 0.2, 16)
+
+[sub_resource type="BoxShape3D" id="ShapeParedFondo"]
+size = Vector3(12, 4, 0.2)
+
+[sub_resource type="BoxShape3D" id="ShapeParedLateral"]
+size = Vector3(0.2, 4, 16)
+
+[sub_resource type="BoxShape3D" id="ShapeVideoWall"]
+size = Vector3(6.2, 2.8, 0.2)
+
 [node name="SOCPrincipal" type="Node3D"]
 script = ExtResource("1_script")
 
@@ -195,3 +208,33 @@ theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 text = "FPS: -- | -- ms"
 horizontal_alignment = 2
+
+[node name="ColisionEntorno" type="StaticBody3D" parent="Entorno"]
+
+[node name="ColPiso" type="CollisionShape3D" parent="Entorno/ColisionEntorno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("ShapePiso")
+
+[node name="ColTecho" type="CollisionShape3D" parent="Entorno/ColisionEntorno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, 0)
+shape = SubResource("ShapePiso")
+
+[node name="ColParedFondo" type="CollisionShape3D" parent="Entorno/ColisionEntorno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -8)
+shape = SubResource("ShapeParedFondo")
+
+[node name="ColParedFrente" type="CollisionShape3D" parent="Entorno/ColisionEntorno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
+shape = SubResource("ShapeParedFondo")
+
+[node name="ColParedIzq" type="CollisionShape3D" parent="Entorno/ColisionEntorno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2, 0)
+shape = SubResource("ShapeParedLateral")
+
+[node name="ColParedDer" type="CollisionShape3D" parent="Entorno/ColisionEntorno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2, 0)
+shape = SubResource("ShapeParedLateral")
+
+[node name="ColVideoWall" type="CollisionShape3D" parent="Entorno/ColisionEntorno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -7.85)
+shape = SubResource("ShapeVideoWall")

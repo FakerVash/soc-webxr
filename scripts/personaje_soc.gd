@@ -1,4 +1,4 @@
-extends Node3D
+extends CharacterBody3D
 ## Controla la animación procedural de caminar del personaje Inkling.
 
 const VELOCIDAD_CICLO := 9.0
