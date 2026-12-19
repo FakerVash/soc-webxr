@@ -173,6 +173,7 @@ func _mover_personaje_3p(delta: float) -> void:
 
 
 func _actualizar_camara_3ra_persona(delta: float) -> void:
+	var objetivo := personaje.position + Vector3(0.0, 1.15, 0.0)
 	var offset_rotado := Basis(Vector3.UP, _yaw_camara) * Vector3(0.0, 0.0, DISTANCIA_CAMARA_3P)
 	var pos_cam := personaje.position + offset_rotado
 	pos_cam.y = clampf(ALTURA_CAMARA_3P - sin(_pitch_camara) * 1.1, 0.6, 3.5)
