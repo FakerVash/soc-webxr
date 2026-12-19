@@ -3,22 +3,24 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://yyt30334pfb0"
-path="res://.godot/imported/personaje_inkling_1.png-ef54b52da6f1328ae33f48426b9f0fea.ctex"
+path.s3tc="res://.godot/imported/personaje_inkling_1.png-ef54b52da6f1328ae33f48426b9f0fea.s3tc.ctex"
+path.etc2="res://.godot/imported/personaje_inkling_1.png-ef54b52da6f1328ae33f48426b9f0fea.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "08942ba08b021d84ae7401fde46124b8"
+"md5": "f68f16a2155a5453764b931bba00f9c0"
 }
 
 [deps]
 
 source_file="res://modelos/personaje_inkling_1.png"
-dest_files=["res://.godot/imported/personaje_inkling_1.png-ef54b52da6f1328ae33f48426b9f0fea.ctex"]
+dest_files=["res://.godot/imported/personaje_inkling_1.png-ef54b52da6f1328ae33f48426b9f0fea.s3tc.ctex", "res://.godot/imported/personaje_inkling_1.png-ef54b52da6f1328ae33f48426b9f0fea.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
