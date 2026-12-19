@@ -188,7 +188,6 @@ func _actualizar_camara_3ra_persona(delta: float) -> void:
 	xr_origin.position = xr_origin.position.lerp(Vector3(pos_cam.x, 0.0, pos_cam.z), clampf(delta * 14.0, 0.0, 1.0))
 	xr_origin.rotation = Vector3.ZERO
 	xr_camera.position = Vector3(0.0, pos_cam.y, 0.0)
-	var objetivo := personaje.position + Vector3(0.0, 1.15, 0.0)
 	if xr_camera.global_position.distance_squared_to(objetivo) > 0.01:
 		xr_camera.look_at(objetivo, Vector3.UP)
 
